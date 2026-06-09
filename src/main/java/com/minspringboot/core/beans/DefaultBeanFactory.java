@@ -16,8 +16,12 @@ public class DefaultBeanFactory implements BeanFactory {
         beanDefinitionMap.put(clazz, beanDefinition);
     }
 
-    protected Map<Class<?>, BeanDefinition> getBeanDefinitionMap() {
+    public Map<Class<?>, BeanDefinition> getBeanDefinitionMap() {
         return beanDefinitionMap;
+    }
+
+    public Map<Class<?>, Object> getSingletonObjects() {
+        return singletonObjects;
     }
 
     @Override
