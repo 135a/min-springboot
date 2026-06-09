@@ -5,8 +5,10 @@ import com.minspringboot.core.annotation.RestController;
 import com.minspringboot.core.beans.BeanDefinition;
 import com.minspringboot.core.beans.DefaultBeanFactory;
 import com.minspringboot.core.util.ClassScanner;
-import com.minspringboot.core.web.HttpServerWrapper;
+import com.minspringboot.core.web.JdkHttpServerFactory;
 import com.minspringboot.core.web.MappingRegistry;
+import com.minspringboot.core.web.WebServer;
+import com.minspringboot.core.web.WebServerFactory;
 
 import java.util.Set;
 
@@ -16,6 +18,7 @@ import java.util.Set;
 public class AnnotationConfigApplicationContext extends DefaultBeanFactory implements ApplicationContext {
 
     private final MappingRegistry mappingRegistry = new MappingRegistry();
+    private WebServer webServer;
 
     public AnnotationConfigApplicationContext(String basePackage) {
         scan(basePackage);
@@ -46,11 +49,15 @@ public class AnnotationConfigApplicationContext extends DefaultBeanFactory imple
     }
 
     private void startWebServer() {
-        try {
-            HttpServerWrapper serverWrapper = new HttpServerWrapper(mappingRegistry);
-            serverWrapper.start(8080);
-        } catch (Exception e) {
-            throw new RuntimeException("Failed to start embedded web server", e);
-        }
+        WebServerFactory serverFactory = new JdkHttpServerFactory(8080, mappingRegistry);
+        this.webServer = serverFactory.getWebServer();
+        this.webServer.start();
+        
+        // Add shutdown hook
+        Runtime.getRuntime().addShutdownHook(new Thread(() -> {
+            if (this.webServer != null) {
+                this.webServer.stop();
+            }
+        }));
     }
 }
