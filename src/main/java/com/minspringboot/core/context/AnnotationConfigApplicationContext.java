@@ -25,6 +25,16 @@ public class AnnotationConfigApplicationContext extends DefaultBeanFactory imple
         refresh();
     }
 
+    public AnnotationConfigApplicationContext(Class<?> configurationClass) {
+        // Register the config class itself
+        registerBeanDefinition(configurationClass, new BeanDefinition(configurationClass));
+        
+        // Infer package from config class
+        String basePackage = configurationClass.getPackage().getName();
+        scan(basePackage);
+        refresh();
+    }
+
     private void scan(String basePackage) {
         ClassScanner scanner = new ClassScanner();
         Set<Class<?>> classes = scanner.scan(basePackage);
