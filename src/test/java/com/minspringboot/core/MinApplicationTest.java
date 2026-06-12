@@ -17,22 +17,23 @@ public class MinApplicationTest {
 
     @Test
     public void testBootstrapping() throws Exception {
-        ApplicationContext context = MinApplication.run(TestApp.class);
-        assertNotNull(context);
-        
-        // Verify path inference by checking if a component in this package is registered
-        TestController controller = context.getBean(TestController.class);
-        assertNotNull(controller);
+        try (ApplicationContext context = MinApplication.run(TestApp.class)) {
+            assertNotNull(context);
+            
+            // Verify path inference by checking if a component in this package is registered
+            TestController controller = context.getBean(TestController.class);
+            assertNotNull(controller);
 
-        // Verify web server is running
-        HttpClient client = HttpClient.newHttpClient();
-        HttpRequest request = HttpRequest.newBuilder()
-                .uri(URI.create("http://localhost:8080/boot-test"))
-                .build();
+            // Verify web server is running
+            HttpClient client = HttpClient.newHttpClient();
+            HttpRequest request = HttpRequest.newBuilder()
+                    .uri(URI.create("http://localhost:8080/boot-test"))
+                    .build();
 
-        HttpResponse<String> response = client.send(request, HttpResponse.BodyHandlers.ofString());
-        assertEquals(200, response.statusCode());
-        assertEquals("bootstrapped", response.body());
+            HttpResponse<String> response = client.send(request, HttpResponse.BodyHandlers.ofString());
+            assertEquals(200, response.statusCode());
+            assertEquals("bootstrapped", response.body());
+        }
     }
 
     @MinSpringBootApplication

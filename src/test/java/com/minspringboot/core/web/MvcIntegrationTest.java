@@ -18,17 +18,17 @@ public class MvcIntegrationTest {
     public void testEndToEndMvc() throws Exception {
         // This will start the server on 8080 because TestController is in this package (or subpackage if we specify)
         // We'll just scan the current package
-        new AnnotationConfigApplicationContext("com.minspringboot.core.web");
+        try (AnnotationConfigApplicationContext context = new AnnotationConfigApplicationContext("com.minspringboot.core.web")) {
+            HttpClient client = HttpClient.newHttpClient();
+            HttpRequest request = HttpRequest.newBuilder()
+                    .uri(URI.create("http://localhost:8080/greet"))
+                    .build();
 
-        HttpClient client = HttpClient.newHttpClient();
-        HttpRequest request = HttpRequest.newBuilder()
-                .uri(URI.create("http://localhost:8080/greet"))
-                .build();
+            HttpResponse<String> response = client.send(request, HttpResponse.BodyHandlers.ofString());
 
-        HttpResponse<String> response = client.send(request, HttpResponse.BodyHandlers.ofString());
-
-        assertEquals(200, response.statusCode());
-        assertEquals("Hello from Min-MVC!", response.body());
+            assertEquals(200, response.statusCode());
+            assertEquals("Hello from Min-MVC!", response.body());
+        }
     }
 
     @RestController

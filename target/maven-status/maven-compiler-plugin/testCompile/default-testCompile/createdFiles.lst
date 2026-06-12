@@ -1,0 +1,10 @@
+com\minspringboot\core\MinApplicationTest$TestApp.class
+com\minspringboot\core\web\WebServerLifecycleTest.class
+com\minspringboot\core\MinApplicationTest.class
+com\minspringboot\core\MinApplicationTest$TestController.class
+com\minspringboot\core\web\MappingRegistryTest.class
+com\minspringboot\core\web\MvcIntegrationTest.class
+com\minspringboot\core\web\MappingRegistryTest$TestController.class
+com\minspringboot\core\web\WebServerLifecycleTest$LifecycleTestController.class
+com\minspringboot\core\web\JdkHttpServerTest.class
+com\minspringboot\core\web\MvcIntegrationTest$TestController.class

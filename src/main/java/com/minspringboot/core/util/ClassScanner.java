@@ -11,7 +11,6 @@ import java.util.Set;
  * Utility for scanning classes in a given package.
  */
 public class ClassScanner {
-
     /**
      * Scans all classes in the specified base package.
      * @param basePackage the base package to scan

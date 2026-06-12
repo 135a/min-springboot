@@ -15,10 +15,13 @@ public class WebServerLifecycleTest {
     @Test
     public void testWebServerAutomaticStartup() {
         // This will start the server on 8080
-        new AnnotationConfigApplicationContext("com.minspringboot.core.web");
+        try (AnnotationConfigApplicationContext context = new AnnotationConfigApplicationContext("com.minspringboot.core.web")) {
+            // Check if port 8080 is occupied
+            assertFalse(isPortAvailable(8080), "Port 8080 should be occupied by the server");
+        }
         
-        // Check if port 8080 is occupied
-        assertFalse(isPortAvailable(8080), "Port 8080 should be occupied by the server");
+        // After closing, the port should be available again
+        assertTrue(isPortAvailable(8080), "Port 8080 should be available after context is closed");
     }
 
     private boolean isPortAvailable(int port) {

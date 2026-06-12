@@ -58,6 +58,13 @@ public class AnnotationConfigApplicationContext extends DefaultBeanFactory imple
         }
     }
 
+    @Override
+    public void close() {
+        if (this.webServer != null) {
+            this.webServer.stop();
+        }
+    }
+
     private void startWebServer() {
         WebServerFactory serverFactory = new JdkHttpServerFactory(8080, mappingRegistry);
         this.webServer = serverFactory.getWebServer();
